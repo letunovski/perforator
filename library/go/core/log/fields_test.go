@@ -30,7 +30,7 @@ func TestReflect(t *testing.T) {
 }
 
 func TestRawContext(t *testing.T) {
-	field := RawContext(context.TODO())
+	field := RawContext(context.Background())
 	assert.Equal(t, field.ftype, FieldTypeRawContext)
 }
 

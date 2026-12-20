@@ -124,7 +124,7 @@ type testEventListener struct {
 
 // OnSampleStored implements profiler.EventListener
 func (el *testEventListener) OnSampleStored(pid linux.CurrentNamespacePID) {
-	el.logger.Debug(context.TODO(), "Received sample", logfield.CurrentNamespacePID(pid))
+	el.logger.Debug(context.Background(), "Received sample", logfield.CurrentNamespacePID(pid))
 	el.mu.Lock()
 	defer el.mu.Unlock()
 	el.count[pid]++
@@ -145,7 +145,7 @@ func (el *testEventListener) waitForSampleImpl(pid linux.CurrentNamespacePID, co
 	if el.count[pid] >= count {
 		return nil
 	}
-	el.logger.Info(context.TODO(), "Registering in waiter list", logfield.CurrentNamespacePID(pid), log.Int("count", count))
+	el.logger.Info(context.Background(), "Registering in waiter list", logfield.CurrentNamespacePID(pid), log.Int("count", count))
 	ch := make(chan struct{})
 	el.waiters = append(el.waiters, &sampleWaiter{
 		ch:    ch,

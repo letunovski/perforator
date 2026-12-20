@@ -327,7 +327,7 @@ func NewProfiler(c *config.Config, l log.Logger, r metrics.Registry, opts ...Opt
 		}
 	}
 
-	err = profiler.initialize(context.TODO(), r)
+	err = profiler.initialize(context.Background(), r)
 	if err != nil {
 		l.Error("Failed to initialize profiler", log.Error(err))
 		return nil, err

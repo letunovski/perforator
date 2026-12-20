@@ -87,7 +87,7 @@ func NewGatewayClient(conf *Config, l xlog.Logger) (*GatewayClient, error) {
 
 	host, err := os.Hostname()
 	if err != nil {
-		l.Debug(context.TODO(), "Failed to resolve hostname for request metadata", log.Error(err))
+		l.Debug(context.Background(), "Failed to resolve hostname for request metadata", log.Error(err))
 	} else if host != "" {
 		opts = append(opts, grpc.WithPerRPCCredentials(hostname.NewCredentials(host)))
 	}
